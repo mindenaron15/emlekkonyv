@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boldog karácsonyt, Reb!</title>
-<meta name="claude:search" content="Karácsonyi meglepetésoldal rózsaszín, papírból kivágott emlékkönyv stílusban, cicákkal. Egy becsomagolt ajándékot kibontva élő számláló, közös történet, kihajtható térkép polaroidokkal, megfordítható kártyák, letéphető kuponfüzet, viaszpecsétes levél és ajándéktippelő játék nyílik meg.">
+<meta name="claude:search" content="Karácsonyi meglepetésoldal rózsaszín, papírból kivágott emlékkönyv stílusban, cicákkal. Egy becsomagolt ajándékot kibontva élő számláló, közös történet, kihajtható térkép polaroidokkal, megfordítható kártyák, letéphető kuponfüzet, ajándéktippelő játék nyílik meg.">
 <meta name="theme-color" content="#f9c4d6">
 <style>
 /* közös alap; a kinézetet az oldal saját CSS-e adja */
@@ -327,42 +327,6 @@ h1{font:400 clamp(44px,12.500vw,84px)/1 var(--cut);width:100%}
 </style>
 <section class="band" id="cou"><div class="in"><h2>Kuponfüzet</h2><p class="lead">Mind az öt a tiéd. Tépd le, amikor szeretnéd, és mutasd meg nekem.</p><div class="book" id="book"></div></div></section>
 
-<!-- ===== LEVÉL ===== -->
-<style>
-#let{background:var(--blush);--b:var(--blush)}
-.mail{position:relative;max-width:560px;margin:40px auto 0}
-.env{position:relative;display:block;width:100%;aspect-ratio:1.420;border:0;padding:0;background:none;perspective:1100px;transform:rotate(-1.500deg)}
-.env>*{position:absolute}
-.env .bk{inset:0;background:#d9457c;box-shadow:7px 9px 0 var(--sh)}
-.env .pp{left:5%;right:5%;top:6%;bottom:4%;background:#fff;transition:transform .7s .75s cubic-bezier(.3,.9,.4,1)}
-.env .pk2{inset:0;width:100%;height:100%}
-.env .fp{left:0;top:0;width:100%;height:64%;transform-origin:50% 0;transition:transform .55s .35s cubic-bezier(.5,0,.4,1);transform-style:preserve-3d}
-.env .fp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.seal{left:50%;top:44%;width:26%;max-width:128px;aspect-ratio:1;transform:translateX(-50%)}
-.seal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .5s cubic-bezier(.5,0,.9,.6),opacity .35s .2s}
-.seal svg:first-child{clip-path:polygon(-20% -20%,52% -20%,44% 30%,56% 52%,46% 78%,52% 120%,-20% 120%)}.seal svg:last-child{clip-path:polygon(120% -20%,52% -20%,44% 30%,56% 52%,46% 78%,52% 120%,120% 120%)}
-.env:not(.op) .seal{animation:pul 2.600s infinite}
-@keyframes pul{0%,70%,100%{transform:translateX(-50%)}78%{transform:translateX(-50%) rotate(-5deg) scale(1.060)}88%{transform:translateX(-50%) rotate(4deg) scale(1.060)}}
-.op .seal svg:first-child{transform:translate(-60%,70%) rotate(-50deg);opacity:0}.op .seal svg:last-child{transform:translate(60%,80%) rotate(60deg);opacity:0}
-.op .fp{transform:rotateX(180deg)}
-.op .pp{transform:translateY(-52%)}
-.envl{text-align:center;margin-top:22px}
-#paper{position:relative;z-index:3;margin:-46% 3% 0;padding:40px 24px 34px;background:#fff repeating-linear-gradient(transparent 0 33px,#fbd0de 33px 34px) 0 -1px;box-shadow:6px 8px 0 var(--sh);font:400 22px/34px var(--hand);animation:slip .85s cubic-bezier(.3,.9,.4,1);transform:rotate(.6deg)}
-@keyframes slip{0%{transform:translateY(-110px) scale(.9,.6);opacity:0}30%{opacity:1}100%{transform:rotate(.6deg)}}
-#paper[hidden]{display:none}
-#paper p{margin:0 0 34px}#paper p:last-child{margin:0;font-size:38px;text-align:right;padding-right:12%}
-#paper .pw{position:absolute;right:20px;top:18px;width:44px;opacity:.55;transform:rotate(18deg)}
-@media(min-width:760px){#paper{padding:48px 56px 40px;font-size:24px;margin-left:-3%;margin-right:-3%}}
-</style>
-<section class="band" id="let"><div class="in"><h2 style="text-align:center">Egy levél neked</h2>
- <div class="mail"><button type="button" class="env" id="env" aria-expanded="false" aria-controls="paper" aria-label="A levél felbontása"><span class="bk"></span><span class="pp"></span>
- <svg class="pk2" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0l71 56L142 0v100H0z" fill="#f28bb0"/><path d="M0 100l58-52q13-9 26 0l58 52z" fill="#f7a9c4"/><path d="M0 100l58-52q13-9 26 0l58 52" fill="none" stroke="#e36f9a" stroke-width=".7"/></svg>
- <span class="fp"><svg viewBox="0 0 142 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h142L78 60q-7 6-14 0z" fill="#7a0f42" opacity=".22" transform="translate(0 2.500)"/><path d="M0 0h142L78 60q-7 6-14 0z" fill="#ee7aa3"/></svg></span><span class="seal" id="seal"></span></button>
- <p class="envl" id="envl"><button type="button" class="btn" id="envb">Felbontom</button></p>
- <div id="paper" hidden tabindex="-1"></div></div>
-</div></section>
-<div class="paws" data-p="3"></div>
-
 <!-- ===== TIPPEK ===== -->
 <style>
 #tip{background:#f7b1c9;--b:#f7b1c9;padding-bottom:90px}
@@ -494,14 +458,6 @@ window.REB_CONTENT = {
     '😉'
   ],
 
-  // A levél (bekezdésenként)
-  level: [
-    'Drága Reb!',
-    'Másfél éve, egy júniusi estén indult el az az óra, amit fent láttál. Azóta jártunk esküvőn és focitáborban, a Balatonnál, Münchenben, és pár napja Bécsben is.',
-    'Ha valaki megkérdezné, melyik volt a legjobb, nem tudnék egy helyet mondani. Azért volt jó mindegyik, mert veled voltam ott.',
-    'Köszönöm, hogy mellettem vagy, és hogy már a második karácsonyunkat töltjük együtt. Kíváncsi vagyok, hová kerül a következő tű a térképünkön.',
-    'Boldog karácsonyt! Szeretlek.'
-  ],
 
   // Ajándéktippek. A segítség csak a saját gombjára jelenik meg.
   tippek: [
@@ -859,14 +815,6 @@ const CB=['#fbd0de','#fff','#fbd0de','#f7b1c9','#fff'];
 const cp=(t,i)=>{const on=R.coupons.on(i),em=/^\p{Extended_Pictographic}/u.test(t);return `<div><${em?'span class="ic em"':'svg class="ic" viewBox="0 0 64 64" aria-hidden="true"'}>${em?E(t).replace(/&#(\d+);/g,'&#$1;'):IC[i%4]}</${em?'span':'svg'}>${em?'':`<h3>${E(t)}</h3>`}${on?`<button type="button" class="un" data-u="${i}">Mégsem</button>`:`<button type="button" class="rd" data-r="${i}" aria-label="Beváltom: ${E(t)}">Beváltom</button>`}</div><svg class="stamp" viewBox="0 0 136 62" ${on?'role="img" aria-label="Beváltva"':'aria-hidden="true"'}><rect x="2.500" y="2.500" width="131" height="57" rx="9" fill="rgba(255,255,255,.85)" stroke="currentColor" stroke-width="4"/><g transform="translate(24 32) scale(.92)" fill="currentColor">${PAW}</g><text x="45" y="41" font-family="Ranchers,sans-serif" font-size="25" fill="currentColor" textLength="80" lengthAdjust="spacingAndGlyphs">Beváltva</text></svg>`};
 $('book').innerHTML=C.kuponok.map((t,i)=>`<div class="cp"><div class="stub"></div><div class="tk" style="--c:${CB[i%5]}"${R.coupons.on(i)?' data-on':''}>${cp(t,i)}</div></div>`).join('');
 let lastOn=0;$('book').addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-u]');if(!b)return;const on='r'in b.dataset,i=+(b.dataset.r??b.dataset.u),tk=b.closest('.tk');if(!on&&Date.now()-lastOn<700)return;if(on)lastOn=Date.now();R.coupons.set(i,on);tk.toggleAttribute('data-on',on);tk.classList.remove('rip');tk.innerHTML=cp(C.kuponok[i],i);if(on&&!R.calm){void tk.offsetWidth;tk.classList.add('rip')}tk.querySelector('button').focus({preventScroll:true})});
-
-/* ---------- levél ---------- */
-const wax='<path d="M38 100C22 92 24 76 30 66 26 44 30 22 34 10 38 0 50 2 58 10l22 20q20-5 40 0l22-20c8-8 20-10 24 0 4 12 8 34 4 56 6 10 8 26-8 34 4 20-4 34-18 38-10 16-26 18-38 10-14 12-34 10-42-4-20 0-28-18-26-44z" ';
-const sealS=svg('0 0 200 165',wax+'fill="#7a0f42" opacity=".28" transform="translate(5 8)"/>'+wax+'fill="#cf2038"/><path d="M52 98C46 74 46 50 50 34l28 20q22-5 44 0l28-20c4 16 4 40-2 64-6 24-26 34-48 34S58 122 52 98z" fill="#b2152c"/><path d="M52 98C46 74 46 50 50 34l28 20q22-5 44 0l28-20" fill="none" stroke="#ec6a7a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#f29aa5" stroke-width="5" stroke-linecap="round" fill="none"><path d="M68 88q9-10 18 0M114 88q9-10 18 0M100 104v3q-4 9-14 5M100 107q4 9 14 5"/></g><path d="M94 98h12l-6 7z" fill="#f29aa5"/>');
-$('seal').innerHTML=sealS+sealS;
-$('paper').innerHTML=`<svg class="pw" viewBox="-20 -18 40 40" fill="#f59bbb" aria-hidden="true">${PAW}</svg>`+C.level.map(p=>`<p>${E(p)}</p>`).join('')+`<p>${E(C.alairas)}</p>`;
-const openL=()=>{const e=$('env');if(e.classList.contains('op'))return;e.classList.add('op');e.setAttribute('aria-expanded','true');e.setAttribute('aria-label','Felbontott boríték');$('envl').remove();setTimeout(()=>{const p=$('paper');p.hidden=false;p.focus({preventScroll:true})},R.calm?0:1500)};
-$('env').onclick=openL;$('envb').onclick=openL;
 
 /* ---------- tippek ---------- */
 const G=R.guesses;
