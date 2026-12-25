@@ -550,6 +550,7 @@ window.REB = (() => {
     text(i, v) { if (v !== undefined) { this.data.szoveg[i] = v; save('reb.tippek', this.data) } return this.data.szoveg[i] || '' },
     open(i) { return this.data.nyitva.includes(i) },
     reveal(i) { if (!this.open(i)) { this.data.nyitva.push(i); save('reb.tippek', this.data) } },
+    hide(i) { this.data.nyitva = this.data.nyitva.filter(x => x !== i); save('reb.tippek', this.data) },
     asText() { return 'A tippjeim:\n' + C.tippek.map((t, i) => `${t.cim}: ${this.text(i).trim() || '(még nem tippeltem)'}`).join('\n') },
     /* Kattintásból hívd. true, ha sikerült a másolás */
     async copy() {
@@ -869,9 +870,10 @@ $('env').onclick=openL;$('envb').onclick=openL;
 
 /* ---------- tippek ---------- */
 const G=R.guesses;
+const conceal=(b,i)=>{G.hide(i);b.classList.remove('on');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Segítség: '+C.tippek[i].cim)};
 $('rows').innerHTML=C.tippek.map((t,i)=>`<div class="row"><label for="tipp${i+1}">${E(t.cim)}</label><input id="tipp${i+1}" type="text" autocomplete="off" maxlength="120" placeholder="Szerintem…"><button type="button" class="gt" data-h="${i}" aria-expanded="false" aria-label="Segítség: ${E(t.cim)}"><span><i class="a">Segítség</i><i class="h"></i></span></button></div>`).join('');
 const reveal=(b,i)=>{G.reveal(i);b.querySelector('.h').textContent=C.tippek[i].segitseg;b.classList.add('on');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Segítség: '+C.tippek[i].segitseg)};
-C.tippek.forEach((t,i)=>{const n=$('tipp'+(i+1));n.value=G.text(i);n.addEventListener('input',()=>{G.text(i,n.value);$('msg').textContent='';$('fb').innerHTML=''});const b=document.querySelector(`[data-h="${i}"]`);if(G.open(i))reveal(b,i);b.onclick=()=>reveal(b,i)});
+C.tippek.forEach((t,i)=>{const n=$('tipp'+(i+1));n.value=G.text(i);n.addEventListener('input',()=>{G.text(i,n.value);$('msg').textContent='';$('fb').innerHTML=''});const b=document.querySelector(`[data-h="${i}"]`);if(G.open(i))reveal(b,i);b.onclick=()=>b.classList.contains('on')?conceal(b,i):reveal(b,i)});
 $('copy').onclick=async()=>{const ok=await G.copy();$('msg').textContent=ok?`Kimásolva. Küldd el ${C.alairas}nak!`:`Jelöld ki, és küldd el ${C.alairas}nak:`;$('fb').innerHTML='';if(!ok){const a=document.createElement('textarea');a.readOnly=true;a.value=G.asText();a.setAttribute('aria-label','A tippjeid');$('fb').append(a);a.focus();a.select()}else $('copy').focus({preventScroll:true})};
 
 /* ---------- zárás ---------- */
